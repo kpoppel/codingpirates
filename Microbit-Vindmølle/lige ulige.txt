@@ -1,0 +1,57 @@
+//Modtage nummer 0-9 på radioen og ændre til til 0 eller 1 afhængig af om det er lige eller ulige
+radio.onReceivedNumber(function (receivedNumber) {
+    ligeulige = receivedNumber % 2
+    basic.showNumber(receivedNumber)
+    gørNoget()
+})
+// selve spille funktionen, der tester om det er lige eller ulige og tæller points
+function gørNoget () {
+    while (!(lige) && !(ulige)) {
+		//Hvis tryk på A så er lige trykket
+        if (input.buttonIsPressed(Button.A)) {
+            lige = 1
+        }
+		//Hvis tryk på B så er ulige trykket
+        if (input.buttonIsPressed(Button.B)) {
+            ulige = 1
+        }
+		//Hvis det er et lige tal (ligeulige = 0) og der trykket på lige, så er det korrekt svar
+        if (!(ligeulige) && lige) {
+            rigtig += 1
+        } else {
+			//Hvis det er et lige tal (ligeulige = 0) og der trykket på ulige, så er det forkert svar
+            if (!(ligeulige) && ulige) {
+                forkert += 1
+            }
+        }
+        //Hvis det er et ulige tal (ligeulige = 1) og der trykket på ulige, så er det korrekt svar
+		if (ligeulige && ulige) {
+            rigtig += 1
+        } else {
+			//Hvis det er et ulige tal (ligeulige = 1) og der trykket på lige, så er det forkert svar
+            if (ligeulige && lige) {
+                forkert += 1
+            }
+        }
+    }
+	//reset tastetryk
+    lige = 0
+    ulige = 0
+	//kør 20 gange (forkert+rigtig=20)
+    while (forkert + rigtig == 20) {
+		//vis det rigtige antal svar efter 20 gennemløb
+        basic.showNumber(rigtig)
+    }
+}
+//initialiser varibale
+let ligeulige = 0
+let forkert = 0
+let rigtig = 0
+let ulige = 0
+let lige = 0
+lige = 0
+ulige = 0
+rigtig = 0
+forkert = 0
+//sæt radio kanal
+radio.setGroup(85)

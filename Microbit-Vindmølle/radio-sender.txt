@@ -1,0 +1,17 @@
+// initialiser 2 variabler
+//nummer der skal sendes 0-9
+let nummer = 0 
+//det tidligere nummer
+let gammel_værdi = 0
+// vælg radio kanal
+radio.setGroup(85)
+basic.forever(function () {
+	//Analog pin 0 modtager 12 bit. Omregnes til 0-9 og sættes til nummer
+    nummer = Math.round(Math.map(pins.analogReadPin(AnalogPin.P0), 0, 1023, 0, 9))
+	//Hvis det er et nye nummer, så sendes det.
+    if (nummer != gammel_værdi) {
+        radio.sendNumber(nummer)
+        basic.showNumber(nummer)
+        gammel_værdi = nummer
+    }
+})

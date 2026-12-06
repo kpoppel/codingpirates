@@ -1,0 +1,18 @@
+radio.onReceivedNumber(function (receivedNumber) {
+    hastighed = receivedNumber
+})
+let tiltX = 0
+let hastighed = 0
+radio.setGroup(85)
+hastighed = 0
+// Fortæl micro:bit at den skal sende data ud gennem USB-kablet
+serial.redirectToUSB()
+basic.forever(function () {
+    // 1. Læs hældning (Venstre/Højre)
+    tiltX = input.acceleration(Dimension.X)
+    // 3. Send begge variabler på én linje adskilt med et komma: "tiltX,hastighed"
+    serial.writeLine("" + tiltX + "," + hastighed)
+    // Fjern basic.showString, da det gør micro:bitten alt for langsom til spil!
+    // Vi bruger en lille pause for at holde strømmen stabil
+    basic.pause(50)
+})
